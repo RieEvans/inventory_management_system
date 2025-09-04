@@ -1,0 +1,66 @@
+#customerTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    font-size: 14px;
+}
+
+#customerTable th, #customerTable td {
+    padding: 6px 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+#customerTable th {
+    background-color: #136943;
+    color: white;
+    font-weight: 600;
+    text-align: left;
+}
+
+#customerTable td:last-child {
+    text-align: center;
+}
+
+
+.deleteButton {
+    background-color: #e81717;
+    padding-top: 3px;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 70px;
+    height: 25px;
+    text-align: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.25s, transform 0.1s ease-in-out;
+}   
+
+.editButton {
+    width: 70px;
+    height: 25px;
+    padding-top: 3px;
+    background-color: #0a58ca;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.25s, transform 0.1s ease-in-out;
+    letter-spacing: 1px;
+}
+
+#customerTable th:first-child,
+#customerTable td:first-child {
+    width: 40px;
+    text-align: center;
+    cursor: pointer;
+}

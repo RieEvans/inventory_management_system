@@ -1,0 +1,106 @@
+  :root {
+    --dark-green: #136943;
+    --light-green: #B9E4C9;
+    --muted-olive: #DCECD7;
+  }
+
+  .dashboard-content {
+    background-color: var(--muted-olive);
+    padding: 2rem;
+    font-family: sans-serif;
+  }
+
+  .widgets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .widget-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .widget-icon {
+    background: var(--light-green);
+    color: var(--dark-green);
+    border-radius: 1rem;
+    font-size: 2rem;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .widget-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .widget-value {
+    font-weight: bold;
+    font-size: 1.5rem;
+  }
+
+  .widget-label {
+    color: var(--dark-green);
+    font-size: 0.9rem;
+  }
+
+  .grid-2col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .card h3 {
+    margin-bottom: 1rem;
+    color: var(--dark-green);
+  }
+
+  .sales-graph {
+    width: 100%;
+    height: 150px;
+    background: var(--muted-olive);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-green);
+    font-style: italic;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .thclass {
+    color: var(--dark-green);
+  }
+
+  td.action a {
+    color: var(--dark-green);
+    text-decoration: underline;
+    cursor: pointer;
+  }

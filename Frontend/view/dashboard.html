@@ -1,0 +1,88 @@
+<div class="dashboard-content">
+    <!-- Widgets -->
+    <div class="widgets">
+        <div class="widget-card">
+            <div class="widget-icon">👥</div>
+            <div class="widget-info">
+                <div class="widget-value" id="totalCustomerCount">0</div>
+                <div class="widget-label">Total Customers</div>
+            </div>  
+        </div>
+
+        <!-- Goods Widget -->
+        <div class="widget-card">
+            <div class="widget-icon">📦</div>
+            <div class="widget-info">
+                <div class="widget-value" id="totalGoodsCount">0</div>
+                <div class="widget-label">Active Goods</div>
+            </div>
+        </div>
+
+        <!-- Services Widget -->
+        <div class="widget-card">
+            <div class="widget-icon">💇‍♀️</div>
+            <div class="widget-info">
+                <div class="widget-value" id="totalServicesCount">0</div>
+                <div class="widget-label">Active Services</div>
+            </div>
+        </div>
+
+        <div class="widget-card">
+            <div class="widget-icon">💰</div>
+            <div class="widget-info">   
+                <div class="widget-value">0.00</div>
+                <div class="widget-label">Total Sales</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid-2col">
+        <div class="card">
+            <h3>Sales Overview</h3>
+            <div class="sales-graph">
+                [Sales Chart Placeholder]
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Security User Management</h3>
+            <div style="max-height: 200px; overflow-y: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead style="position: sticky; top: 0; background-color: #136943; color: white;">
+                        <tr>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="securityUserMangementTableBody"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="card" style="margin-top: 1.5rem;">
+        <h3>Recent Transactions</h3>
+        <table>
+            <thead>
+                <tr>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Product/Service</th>
+                <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                <td>07/25/2025</td>
+                <td>Maria L.</td>
+                <td>Facial Package</td>
+                <td>₱1,500.00</td>
+                </tr>
+                <!-- Add more rows as needed -->
+            </tbody>
+        </table>
+    </div>
+</div>

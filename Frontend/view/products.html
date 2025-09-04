@@ -1,0 +1,232 @@
+<div class="content-header">
+    <h2 class="product-title">Product List</h2>
+</div>
+
+<!-- New Item Button -->
+<button class="products-btn-primary">+ New Item</button>
+
+<!-- Product Table -->
+<table id="productTable" style="margin-top: 20px;">
+    <thead class="productTableHeader" style="background-color: #136943; color: white; ">
+        <tr>
+            <th>ID</th>
+            <th>Product Type</th>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th id="productsActionsColumn" style="text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody id="productTableBody"></tbody>
+</table>
+
+<!-- Modal Form -->
+<div id="products-itemModal" style="font-family: 'Roboto', sans-serif;" class="products-modal">
+    <input type="hidden" id="ProductId" />
+    <div class="products-modal-content" style="position: relative;">
+        <div style="position: absolute; top: 0; width: 100%; height: 30px; background-color: #136943; border-top-left-radius: 8px; border-top-right-radius: 8px; left: 0;"><input type="hidden" id="ProductId" /></div>
+        <div class="products-modal-header">
+            <h2 id="modalTag" style="color: #136943;">New Item</h2>
+        </div>
+
+        <div class="products-modal-footer">
+            <button id="btnSaveProducts" class="products-btn-primary-save" style="background-color: #136943; color: white;">Save</button>
+            <button class="products-btn-cancel">Cancel</button>
+        </div>
+        
+        <div>
+            <label style="font-weight: bold; font-size: 13px;  display: inline-block; min-width: 120px; color: #136943;">Type :</label>
+            <select id="ProductType" class="products-select" style="padding: 6px 10px; width: 200px;">
+                <option value="Goods">Goods</option>
+                <option value="Service">Service</option>
+            </select>
+        </div>
+            <!-- Goods Fields -->
+        <div id="GoodsFields" style="margin-top: 20px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; color: #136943;">
+                <div class="left-side" style="display: grid; row-gap: 10px;">
+                    <div>
+                        <label style="font-weight: bold; font-size: 13px; display: inline-block; min-width: 120px;">Item Name :</label>
+                        <input required id="ItemName" type="text" style="width: 320px; padding: 8px 12px;" />
+                    </div>
+                    <div>
+                        <label style="font-weight: bold; font-size: 13px; display: inline-block; min-width: 120px;">Item Code :</label>
+                        <input id="ItemCode" type="text" style="width: 320px; padding: 8px 12px;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px;">Unit of Measure :</label>
+                        <select id="UnitOfMeasure" style="padding: 6px 10px; width: 200px;">
+                            <option value="Pieces">Pieces</option>
+                            <option value="Grams">Grams</option>
+                            <option value="Kilograms">Kilograms</option>
+                            <option value="Box">Box</option>
+                            <option value="Liters">Liters</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px; ">Category :</label>
+                        <select id="GoodsCategory" style="padding: 6px 10px; width: 200px;">
+                            <option value="">-- Select Category --</option>
+                        </select>
+                    </div>
+                    <div class="products-checkbox-group" style="width: 260px; ">
+                        <label style="display: inline-block; min-width: 112px;"></label>
+                        <input type="checkbox" id="IsReturnableItem" />
+                        <label for="IsReturnableItem" style="font-weight: bold; font-size: 13px;">Returnable Item</label>
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px; ">Manufacturer :</label>
+                        <input id="Manufacturer" type="text" style="width: 320px; padding: 8px 12px;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px; ">Description :</label>
+                        <input id="GoodsDescription" type="text" style="width: 320px; padding: 8px 12px;" />
+                    </div>
+                    <div class="products-checkbox-group" style="width: 260px; ">
+                        <label style="display: inline-block; min-width: 112px;"></label>
+                        <input type="checkbox" id="IsDamagedItem" />
+                        <label for="IsDamagedItem" style="font-weight: bold; font-size: 13px; ">Damaged Item</label>
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px; ">Unit Price :</label>
+                        <input id="UnitPrice" type="number" style="width: 160px; padding: 8px 12px; text-align: end;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px; ">Opening Stock :</label>
+                        <input id="OpeningStock" type="number" style="width: 160px; padding: 8px 12px; text-align: end;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px; ">Current Stock :</label>
+                        <input id="CurrentStock" type="number" style="width: 160px; padding: 8px 12px; text-align: end;" />
+                    </div>
+                </div>
+                <div class="right-side" style="display: grid; row-gap: 10px;">
+                    <div>
+                        <label style="display: inline-block; min-width: 140px; font-weight: bold; font-size: 13px; ">Dimensions (in) :</label>
+                        <input id="Dimensions" type="text" style="width: 200px; padding: 8px 12px;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 140px; font-weight: bold; font-size: 13px; ">Weight :</label>
+                        <input id="Weight" type="text" style="width: 200px; padding: 8px 12px;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 140px; font-weight: bold; font-size: 13px; ">Color/Variant :</label>
+                        <input id="Color" type="text" style="width: 200px; padding: 8px 12px;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 140px; font-weight: bold; font-size: 13px; ">Expiration Date :</label>
+                        <input id="ExpirationDate" type="date" value="2025-08-17" style="width: 200px; padding: 8px 12px;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 140px; font-weight: bold; font-size: 13px; ">Stock In :</label>
+                        <input id="StockIn" type="number" style="width: 160px; padding: 8px 12px; text-align: end;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 140px; font-weight: bold; font-size: 13px; ">Stock Out :</label>
+                        <input id="StockOut" type="number" style="width: 160px; padding: 8px 12px; text-align: end;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 140px; font-weight: bold; font-size: 13px; ">Reorder Level :</label>
+                        <input id="ReorderLevel" type="number" style="width: 160px; padding: 8px 12px; text-align: end;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Field -->
+        <div id="ServiceField" style="display: none; margin-top: 20px; color: #136943;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="left-side" style="display: grid; row-gap: 10px;">
+                    <div>
+                        <label style="font-weight: bold; font-size: 13px; display: inline-block; min-width: 120px;">Package Name :</label>
+                        <input id="PackageName" type="text" style="width: 320px; padding: 8px 12px;" />
+                    </div>
+                    <div>
+                        <label style="font-weight: bold; font-size: 13px; display: inline-block; min-width: 120px;">Package Code :</label>
+                        <input id="PackageCode" type="text" style="width: 320px; padding: 8px 12px;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px; ">Category :</label>
+                        <select id="ServiceCategory" style="padding: 6px 10px; width: 200px;"></select>
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px; ">Promo Price :</label>
+                        <input id="PromoPrice" type="number" style="width: 160px; padding: 8px 12px; text-align: end;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px; ">Description :</label>
+                        <input id="ServiceDescription" type="text" style="width: 320px; padding: 8px 12px;" />
+                    </div>
+                    <div>
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px; ">Tags :</label>
+                        <select id="TagsId" style="padding: 6px 10px; width: 200px;">
+                            <option value="Recurring">Recurring</option>
+                            <option value="Customization">Seasonal</option>
+                            <option value="Vip Only">Vip Only</option>
+                            <option value="Trial">Trial</option>
+                            <option value="New Customer">New Customer</option>
+                            <option value="Add-on Service">Add-on Service</option>
+                            <option value="Bundle Exclusive">Bundle Exclusive</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-weight: bold; font-size: 13px; display: inline-block; min-width: 120px;">Handled By :</label>
+                        <input id="HandledBy" type="text" style="width: 320px; padding: 8px 12px;" />
+                    </div>
+                </div>
+
+                <div class="right-side" style="display: grid; row-gap: 10px;">
+                    <div style="height: 50px;">
+                        <label style="display: inline-block; min-width: 140px; font-weight: bold; font-size: 13px; ">Validity Period :</label>
+                        <input id="ValidityPeriod" type="date" value="2025-08-17" style="width: 200px; padding: 8px 12px;" />
+                    </div>
+                    <div style="margin-top: -50px;">
+                        <label style="display: inline-block; min-width: 120px; font-weight: bold; font-size: 13px; ">Promo Type :</label>
+                        <select id="PromoType" style="padding: 6px 10px; width: 200px;">
+                            <option value="Discounted Bundle">Discounted Bundle</option>
+                            <option value="Loyalty Reward">Loyalty Reward</option>
+                            <option value="Limited Time Offer">Limited Time Offer</option>
+                            <option value="Subscription Plan">Subscription Plan</option>
+                            <option value="Prepaid Service Package">Prepaid Service Package</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete modal -->
+<div id="deleteProductModal" class="delModal">
+    <div class="modal-content" style="position: relative;">
+        <div style="position: absolute; top: 0; width: 100%; height: 20px; background-color: #136943; border-top-left-radius: 8px; border-top-right-radius: 8px; left: 0;"></div>
+            <h3 style="color: #136943;">Confirm Delete</h3>
+        <p id="deleteMessage">Are you sure you want to delete this customer?</p>
+        <div class="modal-buttons">
+            <button id="confirmDeleteBtn" class="confirm-button">Yes, Delete</button>
+            <button id="cancelDeleteBtn" class="cancel-button">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="successModal" class="successModal">
+    <div class="success-modal-content">
+        <h4 id="successModalTitle">Success</h4>
+        <p id="successModalMessage"></p>
+        <div class="success-modal-footer">
+            <button id="closeSuccessModalMessage">OK</button>
+        </div>
+    </div>
+</div>
+
+<!-- Error Modal -->
+<div id="errorModal" class="messageModal">
+    <div class="message-modal-content error">
+        <h4 id="errorModalTitle">Error</h4>
+            <p id="errorModalMessage"></p>
+        <button id="closeErrorModalBtn" class="modal-close-btn">OK</button>
+    </div>
+</div>

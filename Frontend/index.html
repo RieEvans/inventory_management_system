@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>IMMS</title>
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="./css/customer.css">
+        <link rel="stylesheet" href="./css/add_customer_modal.css">
+        <link rel="stylesheet" href="./css/product.css">
+        <link rel="stylesheet" href="./css/delete_modal.css">
+        <link rel="stylesheet" href="./css/dashboard.css">
+        <link rel="stylesheet" href="./css/security_user.css">
+        <link rel="stylesheet" href="./css/categories.css">
+        <link rel="stylesheet" href="./css/sales.css">
+        <link rel="stylesheet" href="./css/service.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    </head>
+    <body>
+        <section class="section_container" >
+            <header class="main-header">
+                <div class="bubble bubble-left"></div>
+                <div class="bubble bubble-center"></div>
+                <div class="bubble bubble-right"></div>
+                <div class="header-left">
+                    <div class="image-wrapper">
+                        <div class="image-wrapper" style="height: 40px; display: flex; align-items: center; border-radius: 100%; gap: 10px;">
+                            <img src="../public/imss_logo.jpeg" alt="Warehouse Image" style="height: 100%; object-fit: contain; border-radius: 100%;" />
+                            <span class="title" style="color: white; font-weight: bold;">IMSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="width: 100%; display: flex; align-items: center; justify-content: start;">
+                    <div class="header-center">
+                        <div class="hamburger" style="color: white;">☰</div>
+                        <div class="search-container">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" class="search-input" placeholder="Search...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-right" style="width: 190px; height: auto; position: relative;">
+                    <div id="toggleDropDown" style="display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 5px 10px; background: rgba(255,255,255,0.2);  backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.3);">
+                        <div class="userImage" style="margin-right: 10px; flex-grow: 1;">
+                            <img src="./public/user.jpg" style="width: 40px; height: 40px; border-radius: 50%;" alt="">
+                        </div>
+                        <div>
+                            <h5 id="headerUserName" style="margin: 0; font-size: 14px; color: white; letter-spacing: 1px;"></h5>
+                            <h5 id="headerUserRole" style="margin: 0; font-size: 12px; color: white; letter-spacing: 1px;"></h5>
+                        </div>
+                        <div style="margin-left: 10px; font-size: 18px; color: white;"><i class="fa-solid fa-angle-down"></i></div>
+                    </div>
+
+                    <div id="logoutMenu" style="z-index: 9999; cursor: pointer;">
+                        <i class="fa-solid fa-right-from-bracket" style="color: white;"></i>
+                        <button id="btnLogout" style="border: none; background: none; color: white; cursor: pointer;">Logout</button>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="main-layout">
+                <aside class="sidebar">
+                    <nav>
+                        <ul id="navContainer" style="display: none;">
+                            <li><a href="#" data-view="./view/dashboard.html"><i class="fa-solid fa-table-columns"></i> Dashboard</a></li>
+                            <li><a href="#" data-view="./view/customer.html"><i class="fa-solid fa-users"></i> Customers</a></li>
+                            <li><a href="#" data-view="./view/products.html"><i class="fa-solid fa-boxes-stacked"></i> Products</a></li>
+                            <!-- <li><a href="#" data-view="./view/sales.html"><i class="fa-solid fa-table"></i> Sales</a></li> -->
+                            <!-- Sales dropdown -->
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle"><i class="fa-solid fa-table"></i> Sales <i class="fa fa-caret-down" style="float: right;"></i></a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#" data-view="./view/sales.html">Goods</a></li>
+                                    <li><a href="#" data-view="./view/service.html">Services</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#" data-view="./view/categories.html"><i class="fa-solid fa-table"></i> Categories</a></li>
+                            <li class="security-nav"><a href="#" data-view="./view/security_users.html"><i class="fa-solid fa-shield-halved"></i> Security Users</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <main id="main-content" class="content" >
+                    <!---Loading-->
+                    <div id="loadingOverlay" style="
+                        display: none;
+                        position: fixed;
+                        inset: 0;
+                        background-color: rgba(0,0,0,0.6);
+                        z-index: 9999;
+                        justify-content: center;
+                        align-items: center;
+                        font-size: 1.5rem;
+                        font-weight: bold;
+                        color: white;
+                    ">
+                        <button class="loadingbutton" disabled="" type="button" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 inline-flex items-center">
+                            <svg aria-hidden="true" role="status" class="inline w-4 h-4 mr-3 text-white animate-spin" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="#E5E7EB"></path>
+                            <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentColor"></path>
+                            </svg>
+                            Loading...
+                        </button>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <!-- Error Modal -->
+        <div id="errorModal" class="messageModal">
+            <div class="message-modal-content error">
+                <h4 id="errorModalTitle">Error</h4>
+                <p id="errorModalMessage">Failed to save user. Please try again.</p>
+                <button id="closeErrorModalBtn" class="modal-close-btn">OK</button>
+            </div>
+        </div>
+
+        <script src="./public/js/xlsx.full.min.js"></script>
+        <script src="./config/config.js"></script>
+        <script type="module" src="app.js" defer></script>
+    </body>
+</html>

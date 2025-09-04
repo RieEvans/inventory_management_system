@@ -1,0 +1,165 @@
+.products-modal {
+    position: relative;
+    position: fixed;
+    display: none;
+    z-index: 9999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    align-items: center;
+    justify-content: center;
+}
+
+.products-modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 1000px;
+}
+
+.products-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    width: 150px;
+    cursor: pointer;
+    background-image: url('data:image/svg+xml;utf8,<svg fill=\'%23333\' height=\'20\' viewBox=\'0 0 24 24\' width=\'20\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5z\'/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px 16px;
+}
+
+.products-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.products-close {
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.products-btn-primary {
+  background-color:#136943;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.25s, transform 0.1s ease-in-out;
+}
+
+.products-btn-primary:hover {
+  background-color: rgb(69, 122, 88);
+}
+
+.products-btn-primary:active {
+  transform: scale(0.98);
+  background-color:#136943;
+}
+
+.products-btn-primary-save {
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.25s, transform 0.1s ease-in-out;
+}
+
+.products-btn-primary-save:hover {
+  background-color: rgb(69, 122, 88);
+}
+
+.products-btn-primary-save:active {
+  transform: scale(0.98);
+  background-color: #136943;
+}
+
+.products-btn-cancel {
+  background: #ccc;
+  color: black;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.25s, transform 0.1s ease-in-out;
+}
+
+.products-checkbox-group {
+  display: flex;
+  align-items: center;
+}
+
+.products-modal-footer {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+
+.deleteBtnProduct {
+    background-color: #e81717;
+    padding-top: 3px;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 70px;
+    height: 25px;
+    text-align: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.25s, transform 0.1s ease-in-out;
+}   
+
+.editBtnProduct {
+    width: 70px;
+    height: 25px;
+    padding-top: 3px;
+    background-color: #0a58ca;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.25s, transform 0.1s ease-in-out;
+    letter-spacing: 1px;
+}
+
+.product-title {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #136943
+}
+
+#productTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#productTable th, #productTable td {
+    padding: 6px 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
